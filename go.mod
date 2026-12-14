@@ -3,7 +3,7 @@ module github.com/wso2/identity-customer-data-service
 go 1.26.10
 
 require (
-	github.com/fxamacker/cbor/v2 v2.10.0
+	github.com/fxamacker/cbor/v2 v2.10.0 // indirect see issue
 	github.com/go-sql-driver/mysql v1.10.1
 	github.com/go-stomp/stomp/v3 v3.1.5
 	github.com/golang-jwt/jwt/v5 v5.3.1
