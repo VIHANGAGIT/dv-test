@@ -29,3 +29,5 @@ import (
 )
 
 func main() { os.Exit(cli.Main(os.Args[1:])) }
+
+// Test change for Dependency Validation: no go.mod change.
