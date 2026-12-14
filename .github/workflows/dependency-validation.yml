@@ -82,13 +82,13 @@ jobs:
         if: steps.detect-changes.outputs.has_changes == 'true'
         uses: actions/checkout@v6
         with:
-          repository: wso2/engineering-governance
+          repository: VIHANGAGIT/engineering-governance
           path: engineering-governance
           # Not pinned on purpose. engineering-governance main holds the approved dependency
           # registry and the validation scripts, and it is trusted. Pinning a commit here would
           # hold back newly approved dependencies and script fixes until every repository
           # updated its pin.
-          ref: main
+          ref: harden-dependency-validation
           persist-credentials: false
 
       - name: Extract and validate dependencies
@@ -282,10 +282,10 @@ jobs:
       - name: Checkout engineering-governance repository
         uses: actions/checkout@v6
         with:
-          repository: wso2/engineering-governance
+          repository: VIHANGAGIT/engineering-governance
           path: engineering-governance
           # Not pinned on purpose. See the same step in validate-go-dependencies.
-          ref: main
+          ref: harden-dependency-validation
           persist-credentials: false
 
       - name: Set up Go
