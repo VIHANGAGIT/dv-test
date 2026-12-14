@@ -45,11 +45,8 @@ jobs:
           persist-credentials: false
 
       - name: Fetch PR head as data
-        # TEST REPO ONLY: private repo, so the fetch needs the token.
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin \
+          git fetch --no-tags origin \
             "pull/${{ github.event.pull_request.number }}/head:pr-head"
 
       - name: Detect modified go.mod files
@@ -272,10 +269,8 @@ jobs:
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-          # TEST REPO ONLY: private repo, so the fetch needs the token.
-          GH_TOKEN: ${{ github.token }}
         run: |
-          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" fetch --no-tags origin "pull/${PR_NUMBER}/head:pr-head"
+          git fetch --no-tags origin "pull/${PR_NUMBER}/head:pr-head"
           FETCHED_SHA="$(git rev-parse pr-head)"
           if [ "$HEAD_SHA" != "$FETCHED_SHA" ]; then
             echo "::error::PR head moved after the workflow was triggered (event: $HEAD_SHA, fetched: $FETCHED_SHA). Re-run the workflow."
